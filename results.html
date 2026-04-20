@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KeyKrawlers - Results</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">KeyKrawlers</div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="training.html">Training</a>
+        <a href="results.html">Results</a>
+      </nav>
+    </header>
+
+    <main class="results-page">
+      <section class="panel results-hero">
+        <div>
+          <h1>Your Results</h1>
+          <p class="muted">
+            Review previous sessions, compare scores, and track progress over
+            time.
+          </p>
+        </div>
+        <div class="results-actions">
+          <a href="training.html" class="btn btn-primary">Start New Session</a>
+          <button class="btn btn-secondary" id="clearResultsBtn" type="button">
+            Clear Results
+          </button>
+        </div>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary-card panel">
+          <div class="label">Sessions Played</div>
+          <div class="value" id="sessionsPlayedValue">0</div>
+        </article>
+        <article class="summary-card panel">
+          <div class="label">Best Score</div>
+          <div class="value" id="bestScoreValue">0</div>
+        </article>
+        <article class="summary-card panel">
+          <div class="label">Best Accuracy</div>
+          <div class="value" id="bestAccuracyValue">0%</div>
+        </article>
+        <article class="summary-card panel">
+          <div class="label">Average Reaction</div>
+          <div class="value" id="averageReactionValue">0.00s</div>
+        </article>
+      </section>
+
+      <section class="panel results-table-wrap" id="resultsChartSection">
+        <h2>Progress Overview</h2>
+        <div class="chart-wrap">
+          <canvas id="progressChart"></canvas>
+        </div>
+      </section>
+
+      <section class="panel results-table-wrap" id="resultsTableSection">
+        <h2>Session History</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Exercise</th>
+                <th>Score</th>
+                <th>Accuracy</th>
+                <th>Average Reaction</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel results-empty" id="emptyState">
+        <h2>No results yet</h2>
+        <p>
+          Complete a training session and your saved results will appear here.
+        </p>
+        <a href="training.html" class="btn btn-primary">Go to Training</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>KeyKrawlers © 2026 | Results Page</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/results.js"></script>
+  </body>
+</html>

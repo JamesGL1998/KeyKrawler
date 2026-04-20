@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KeyKrawlers - Training</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">KeyKrawlers</div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="training.html">Training</a>
+        <a href="results.html">Results</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <aside class="panel sidebar">
+        <h2>Exercises</h2>
+        <div class="exercise-list">
+          <button class="exercise-btn active" data-exercise="reaction">
+            Reaction Drill
+            <span class="small-label">Quick response to one key at a time</span>
+          </button>
+          <button class="exercise-btn" data-exercise="accuracy">
+            Accuracy Drill
+            <span class="small-label"
+              >Focus on correct inputs and fewer mistakes</span
+            >
+          </button>
+          <button class="exercise-btn" data-exercise="timing">
+            Timing Drill
+            <span class="small-label"
+              >Maintain consistent rhythm and control</span
+            >
+          </button>
+        </div>
+
+        <div class="setting-group">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option>Easy</option>
+            <option selected>Medium</option>
+            <option>Hard</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label for="textSize">Text Size</label>
+          <select id="textSize">
+            <option>Small</option>
+            <option selected>Medium</option>
+            <option>Large</option>
+          </select>
+        </div>
+      </aside>
+
+      <section class="panel training-panel">
+        <div class="top-row">
+          <div class="title-wrap">
+            <h1>Training Session</h1>
+            <p class="muted">
+              Press the highlighted key as quickly and accurately as you can.
+            </p>
+          </div>
+          <div class="pill" id="sessionStatus">Ready</div>
+        </div>
+
+        <div class="live-stats">
+          <div class="stat-card">
+            <div class="label">Time Left</div>
+            <div class="value" id="timeLeftValue">60s</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Accuracy</div>
+            <div class="value" id="accuracyValue">100%</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Correct Keys</div>
+            <div class="value" id="correctValue">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Mistakes</div>
+            <div class="value" id="mistakesValue">0</div>
+          </div>
+        </div>
+
+        <div class="prompt-area">
+          <div class="prompt-heading">
+            <h2>Current Target</h2>
+            <span class="muted"></span>
+          </div>
+          <div class="target-key" id="targetKey">A</div>
+          <p class="prompt-text" id="promptText">
+            Press the key shown above to continue the drill.
+          </p>
+          <div class="feedback correct" id="feedbackMessage">
+            Ready to begin
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="control-btn primary" id="startBtn">
+            Start Session
+          </button>
+          <button class="control-btn" id="pauseBtn" disabled>Pause</button>
+          <button class="control-btn" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="keyboard">
+          <h3>Keyboard Preview</h3>
+          <div class="keyboard-row">
+            <div class="kbd-key" data-key="Q">Q</div>
+            <div class="kbd-key" data-key="W">W</div>
+            <div class="kbd-key" data-key="E">E</div>
+            <div class="kbd-key" data-key="R">R</div>
+            <div class="kbd-key" data-key="T">T</div>
+          </div>
+          <div class="keyboard-row">
+            <div class="kbd-key target" data-key="A">A</div>
+            <div class="kbd-key" data-key="S">S</div>
+            <div class="kbd-key" data-key="D">D</div>
+            <div class="kbd-key" data-key="F">F</div>
+            <div class="kbd-key" data-key="G">G</div>
+          </div>
+          <div class="keyboard-row">
+            <div class="kbd-key wide" data-key="SHIFT">Shift</div>
+            <div class="kbd-key" data-key="Z">Z</div>
+            <div class="kbd-key" data-key="X">X</div>
+            <div class="kbd-key" data-key="C">C</div>
+            <div class="kbd-key wide" data-key="SPACE">Space</div>
+          </div>
+          <div class="keyboard-row">
+            <div class="kbd-key wide" data-key="TAB">Tab</div>
+            <div class="kbd-key" data-key="1">1</div>
+            <div class="kbd-key" data-key="2">2</div>
+            <div class="kbd-key" data-key="3">3</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel stats-panel">
+        <h2>Session Summary</h2>
+        <div class="stats-list">
+          <div class="stats-item">
+            <div class="label">Best Accuracy</div>
+            <div class="value" id="bestAccuracyValue">0%</div>
+          </div>
+          <div class="stats-item">
+            <div class="label">Best Score</div>
+            <div class="value" id="bestScoreValue">0</div>
+          </div>
+          <div class="stats-item">
+            <div class="label">Average Reaction</div>
+            <div class="value" id="averageReactionValue">0.00s</div>
+          </div>
+        </div>
+
+        <div class="history-box">
+          <h3>Recent Sessions</h3>
+          <ul id="recentSessionsList">
+            <li>No sessions completed yet.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>KeyKrawlers © 2026 | Training Page Prototype</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/training.js"></script>
+  </body>
+</html>
